@@ -2,6 +2,8 @@
 
 Calculadora de prazos de resposta a pedidos de titulares de dados no âmbito do Regulamento Geral sobre a Proteção de Dados (RGPD). A aplicação inclui pedidos de acesso (DSAR, do inglês *Data Subject Access Request*) e outros pedidos associados aos artigos 15.º a 22.º do RGPD. A interface e os documentos gerados estão disponíveis em português e inglês.
 
+![Exemplos rápidos da calculadora de prazos](public/assets/aistudio/Captura_de_Tela_2026-11-21_a_s_13.12.52_689d0848.png)
+
 ## Como usar
 
 1. Selecione a jurisdição, informe a data de recebimento e escolha o artigo do RGPD correspondente ao pedido.
@@ -24,9 +26,23 @@ Referências para o cálculo de prazos. [Artigo 12.º do RGPD](https://eur-lex.e
 
 ## Privacidade e uso offline
 
-O cálculo e a geração de documentos ocorrem no navegador, sem chamadas a APIs externas. O `localStorage` guarda idioma, tema e jurisdição padrão. A URL inclui a data de recebimento, a jurisdição, o artigo, os meses de prorrogação e os dias efetivos de suspensão. Confira esses dados antes de compartilhar o endereço.
+O cálculo e a geração de documentos ocorrem no navegador, sem chamadas a APIs externas. O `localStorage` guarda idioma, tema e jurisdição padrão.
 
 A aplicação é uma PWA instalável em navegadores compatíveis. O uso offline fica disponível após o primeiro carregamento e a preparação do cache pelo *service worker*.
+
+## Link compartilhável
+
+Ao copiar o endereço da página, você compartilha os parâmetros do cálculo atual. Quem abrir o link verá estes campos preenchidos:
+
+| Parâmetro | O que representa |
+| --- | --- |
+| `receiptDate` | Data de recebimento do pedido, no formato `AAAA-MM-DD`. |
+| `jurisdiction` | Jurisdição selecionada. |
+| `requestType` | Artigo do RGPD correspondente ao direito selecionado. |
+| `extensionMonths` | Meses adicionais de prorrogação, de 0 a 2. |
+| `suspensionDays` | Dias efetivos de suspensão, de 0 a 365. O valor é 0 quando a suspensão está desativada. |
+
+Os valores ficam visíveis no endereço. Use datas fictícias ao publicar exemplos.
 
 ## Executar localmente
 
@@ -56,3 +72,7 @@ bun run preview  # Serve o build localmente para conferência
 | [`src/components/`](src/components/) | Formulário, resultados, trilha de auditoria e configurações |
 | [`src/i18n/`](src/i18n/) | Textos da interface em português e inglês |
 | [`vite.config.ts`](vite.config.ts) | Configuração do Vite, do manifesto e do cache da PWA |
+
+## Licença
+
+O código é disponibilizado sob a [licença MIT](LICENSE).
